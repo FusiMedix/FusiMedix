@@ -1,0 +1,65 @@
+{
+  "storeName": "FusiMedix",
+  "parentBrand": "MedFusion",
+  "tagline": "Your Knowledge. Your Medical Library.",
+  "demoMode": false,
+  "whatsappNumber": "916006672801",
+  "phoneDisplay": "+91 60066 72801",
+  "email": "orders@your-domain.in",
+  "address": "Your business address, City, State, PIN",
+  "businessHours": "Mon to Sat, 10 am to 7 pm",
+  "grievanceOfficer": "Name of grievance officer",
+  "catalogueCsvUrl": "",
+  "downloads": {
+    "linkValidDays": 7
+  },
+  "payments": {
+    "online": false,
+    "whatsapp": true
+  },
+  "categories": [
+    {
+      "slug": "mbbs",
+      "name": "MBBS Ebooks",
+      "page": "mbbs.html",
+      "blurb": "Core textbooks and reference ebooks for every MBBS professional year."
+    },
+    {
+      "slug": "bams-ayurveda",
+      "name": "BAMS & Ayurveda",
+      "page": "bams-ayurveda.html",
+      "blurb": "Samhitas, Dravyaguna, Rasashastra and the full BAMS syllabus."
+    },
+    {
+      "slug": "anatomy-physiology",
+      "name": "Anatomy & Physiology",
+      "page": "anatomy-physiology.html",
+      "blurb": "Gross anatomy, histology, embryology, neuroanatomy and physiology."
+    },
+    {
+      "slug": "surgery-clinical",
+      "name": "Surgery & Clinical Medicine",
+      "page": "surgery-clinical-medicine.html",
+      "blurb": "General surgery, medicine, clinical methods and bedside manuals."
+    },
+    {
+      "slug": "pharmacology-pathology",
+      "name": "Pharmacology & Pathology",
+      "page": "pharmacology-pathology.html",
+      "blurb": "Drug therapy, general and systemic pathology, microbiology."
+    },
+    {
+      "slug": "nursing-allied",
+      "name": "Nursing & Allied Sciences",
+      "page": "nursing-allied.html",
+      "blurb": "GNM, B.Sc Nursing, BDS, physiotherapy and paramedical titles."
+    },
+    {
+      "slug": "competitive-exams",
+      "name": "Competitive Exams",
+      "page": "competitive-exams.html",
+      "blurb": "NEET PG, INI-CET, FMGE, AIAPGET and nursing entrance preparation."
+    }
+  ],
+  "currency": "INR"
+}

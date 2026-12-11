@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout | FusiMedix</title>
+<meta name="claude:search" content="FusiMedix, a premium online medical bookstore for India in emerald green, white and gold. Shoppers search and filter medical ebooks by course and price, add them to a cart, pay online and download instantly, or order on WhatsApp. Works like a small digital bookshop.">
+<meta name="description" content="Secure checkout at FusiMedix.">
+<meta name="theme-color" content="#06392b">
+<meta property="og:title" content="Checkout | FusiMedix">
+<meta property="og:description" content="Secure checkout at FusiMedix.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="checkout">
+<a class="sr" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main">
+<section class="page-head"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a> / Checkout</div><h1>Checkout</h1><p>Enter your details, pay securely, and download your ebooks straight away.</p></div></section><div class="wrap" id="checkoutBox"><div class="skeleton" style="margin:32px 0"></div></div>
+<!-- Netlify reads this hidden form when the site is published, so that orders appear under Forms > order. Do not delete it. -->
+<form name="order" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="order_id"><input name="payment_method"><input name="payment_status"><input name="name"><input name="email"><input name="phone"><input name="notes"><textarea name="items"></textarea><input name="total"><input name="razorpay_order_id"><input name="razorpay_payment_id"><textarea name="download_links"></textarea></form>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/pages.js"></script>
+</body>
+</html>
