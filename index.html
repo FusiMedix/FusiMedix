@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FusiMedix – Medical eBooks by MedFusion</title>
+<meta name="description" content="FusionMedix visual handbooks for medical students by Dr. M. Nakheel Bhat. Clinical pearls, red flags, viva questions and diagrams. ₹99 each.">
+<style>
+  :root{
+    --bg:#0a1a12; --bg2:#0f241a; --card:#12291e; --line:#21402f;
+    --metal1:#e9ecee; --metal2:#9aa3a8; --text:#dfe7e2; --muted:#9fb3a8; --accent:#5fd39a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  .metal{background:linear-gradient(180deg,var(--metal1) 0%,#c3c9cc 45%,var(--metal2) 55%,#d9dee0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(10,26,18,.94);backdrop-filter:blur(6px);z-index:10}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:900;letter-spacing:.08em;font-size:1.35rem}
+  .nav a.cta{font-size:.9rem;text-decoration:none;border:1px solid var(--line);padding:8px 14px;border-radius:999px}
+
+  .hero{padding:64px 0 40px;text-align:center}
+  .hero h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:900;letter-spacing:.02em;line-height:1.1}
+  .hero p{color:var(--muted);max-width:620px;margin:16px auto 0;font-size:1.05rem}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
+  .chip{font-size:.8rem;border:1px solid var(--line);background:var(--bg2);padding:6px 12px;border-radius:999px;color:var(--muted)}
+
+  h2.section{font-size:1.5rem;margin:24px 0 18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;padding-bottom:40px}
+  .book{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .cover{aspect-ratio:3/4;position:relative;padding:22px 18px;display:flex;flex-direction:column;justify-content:space-between;
+         background:radial-gradient(120% 80% at 50% 0%,var(--tint) 0%,#0b1d14 70%);border-bottom:1px solid var(--line)}
+  .cover .series{font-size:.7rem;letter-spacing:.25em;color:var(--muted)}
+  .cover .brand{font-weight:900;font-size:1.05rem;letter-spacing:.06em}
+  .cover .title{font-weight:800;font-size:1.45rem;line-height:1.15;color:#fff}
+  .cover .icon{font-size:3rem;line-height:1}
+  .cover .author{font-size:.78rem;color:var(--muted)}
+  .info{padding:16px 16px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .info h3{font-size:1.02rem;line-height:1.3}
+  .info p{font-size:.88rem;color:var(--muted);flex:1}
+  .buy{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .price{font-size:1.35rem;font-weight:800}
+  .price small{font-size:.75rem;color:var(--muted);font-weight:500}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;font-size:.92rem;padding:10px 16px;border-radius:10px;
+       background:linear-gradient(180deg,#f1f3f4,#b9c1c5);color:#0a1a12;border:0;cursor:pointer}
+  .btn[aria-disabled="true"]{background:#2a3f34;color:var(--muted);cursor:not-allowed;pointer-events:none}
+
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:10px 0 50px}
+  .step{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .step b{display:block;font-size:1.4rem;margin-bottom:4px}
+  .step span{color:var(--muted);font-size:.9rem}
+
+  .author-box{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:50px}
+  .author-box h3{margin-bottom:6px}
+  .author-box p{color:var(--muted);font-size:.95rem}
+
+  @media (max-width:560px){
+    .cover{aspect-ratio:16/10}
+    .cover .icon{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:3.4rem}
+    .cover .title{font-size:1.3rem;max-width:75%}
+  }
+  footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:.85rem}
+  footer .row{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+  footer a{text-decoration:none;border-bottom:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo metal">FUSIMEDIX</div>
+    <a class="cta" href="#books">Browse eBooks</a>
+  </div>
+</header>
+
+<section class="hero wrap">
+  <h1 class="metal">Visual medical handbooks<br>for students who think in pictures</h1>
+  <p>The FusionMedix series by MedFusion turns hard subjects into high-yield, visual revision, from the ward to the theatre.</p>
+  <div class="chips">
+    <span class="chip">Clinical pearls</span><span class="chip">Red flags</span>
+    <span class="chip">Viva questions</span><span class="chip">Diagrams</span>
+    <span class="chip">Instant PDF</span>
+  </div>
+</section>
+
+<main class="wrap" id="books">
+  <h2 class="section">The FusionMedix Handbooks</h2>
+  <div class="grid" id="grid"></div>
+
+  <h2 class="section">How buying works</h2>
+  <div class="steps">
+    <div class="step"><b>1</b><span>Tap <strong>Buy now</strong> on the handbook you want.</span></div>
+    <div class="step"><b>2</b><span>Pay ₹99 securely with UPI, card or net banking through Razorpay.</span></div>
+    <div class="step"><b>3</b><span>Your PDF is sent to the email you enter at checkout.</span></div>
+  </div>
+
+  <div class="author-box">
+    <h3>About the author</h3>
+    <p>Dr. M. Nakheel Bhat is a doctor who creates educational content for medical students on Instagram and YouTube as MedFusion. Every FusionMedix handbook distils a subject into the visual, high-yield format students ask for. All text and illustrations are original.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <div>© 2026 Dr. M. Nakheel Bhat · FusiMedix by MedFusion</div>
+    <div>
+      <a href="https://www.instagram.com/medfusion_insights/" target="_blank" rel="noopener">Instagram</a>
+      &nbsp;·&nbsp;
+      <a href="https://youtube.com/@medfusion-m.n.b" target="_blank" rel="noopener">YouTube</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* EDIT HERE: paste each book's Razorpay payment link between the quotes.
+   Leave a link empty ("") and that book shows "Coming soon". */
+const BOOKS = [
+  { title:"Respiratory Medicine and Surgery", icon:"🫁", tint:"#1f4a5a",
+    tagline:"A visual guide to lung disease, from ward to theatre.",
+    price:99, link:"" },
+  { title:"Cardiovascular Medicine and Surgery", icon:"🫀", tint:"#5a1f26",
+    tagline:"A visual guide to the heart and vessels, from ward to theatre.",
+    price:99, link:"" },
+  { title:"Renal Medicine", icon:"🩺", tint:"#4a3a1a",
+    tagline:"A visual guide to the excretory system, from urine dipstick to dialysis.",
+    price:99, link:"" },
+  { title:"Neurology", icon:"🧠", tint:"#3a2459",
+    tagline:"A visual guide to the nervous system, from the reflex hammer to the stroke call.",
+    price:99, link:"" },
+  { title:"Gastrointestinal Surgery", icon:"🔬", tint:"#1f5a3a",
+    tagline:"A visual guide to GI surgical procedures.",
+    price:99, link:"" }
+];
+
+const grid = document.getElementById("grid");
+BOOKS.forEach(b => {
+  const ready = b.link && b.link.startsWith("http");
+  const el = document.createElement("article");
+  el.className = "book";
+  el.innerHTML = `
+    <div class="cover" style="--tint:${b.tint}">
+      <div>
+        <div class="series">FOR MEDICAL STUDENTS</div>
+        <div class="brand metal">FUSIONMEDIX</div>
+      </div>
+      <div class="icon">${b.icon}</div>
+      <div>
+        <div class="title">${b.title}</div>
+        <div class="author">Dr. M. Nakheel Bhat</div>
+      </div>
+    </div>
+    <div class="info">
+      <h3>The FusionMedix Handbook of ${b.title}</h3>
+      <p>${b.tagline} Clinical pearls, red flags, viva questions and diagrams.</p>
+      <div class="buy">
+        <div class="price">₹${b.price} <small>PDF</small></div>
+        <a class="btn" ${ready ? `href="${b.link}" target="_blank" rel="noopener"` : `aria-disabled="true"`}>
+          ${ready ? "Buy now" : "Coming soon"}
+        </a>
+      </div>
+    </div>`;
+  grid.appendChild(el);
+});
+</script>
+</body>
+</html>
