@@ -12,6 +12,23 @@ FusiMedix sells **your own** ebooks: titles you have written or own the full rig
 
 ---
 
+## Hosting on GitHub Pages (current choice)
+
+The store is hosted free on **GitHub Pages** from the repository `fusimedix-store`. Pages serves static files only, so in this setup:
+- Ordering is by **WhatsApp** (payments.online is `false`). Buyers send the order on WhatsApp, you share UPI details, then send the book's Drive link after payment.
+- Orders are not saved in a dashboard: every order reaches you on WhatsApp.
+- The `netlify/` folder is not used on Pages. To add instant Razorpay downloads later, the site needs a host that runs server functions (for example Cloudflare Pages or Vercel, both with free plans).
+
+**Make the repository public and switch on Pages (phone):**
+1. github.com > your `fusimedix-store` repository > **Settings** (in the ⋯ menu on mobile).
+2. Scroll to **Danger Zone** > **Change visibility** > **Public** and confirm. The code has no secrets in it.
+3. **Settings > Pages** > Source: **Deploy from a branch** > Branch: **main**, folder **/ (root)** > **Save**.
+4. After 1 to 2 minutes the store is live at `https://YOUR-USERNAME.github.io/fusimedix-store/`.
+
+To change anything (price, settings), edit the file on github.com with the pencil icon and **Commit changes**: the site updates in about a minute. GitHub Pages is free and has no credit limits for a site this size.
+
+---
+
 ## 1. How the store works (architecture)
 
 ```
