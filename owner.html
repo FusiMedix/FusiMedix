@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Owner: make access code | FusiMedix</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<main class="wrap" style="max-width:640px;padding-block:28px 60px">
+<h1>Make a buyer access code</h1>
+<p class="muted">Owner page. It runs only on your phone: your Drive links are typed here, saved only in this browser, and never sent anywhere.</p>
+
+<div class="panel" style="margin-bottom:20px"><h3>Step 1: your book links (once)</h3>
+<p class="small muted">Paste one line per book: <b>book id, Drive link</b>. Example:<br><code>fmx-neuro, https://drive.google.com/file/d/xxxx/view</code></p>
+<textarea id="links" rows="7" placeholder="fmx-cardio, https://drive.google.com/file/d/..."></textarea>
+<p><button class="btn sm" id="saveLinks" type="button">Save on this phone</button> <span id="linksMsg" class="small muted"></span></p></div>
+
+<div class="panel" style="margin-bottom:20px"><h3>Step 2: pick the books this buyer paid for</h3>
+<div id="books"></div>
+<p><button class="btn gold" id="gen" type="button">Make code</button></p></div>
+
+<div class="panel" id="result" style="display:none"><h3>Step 3: send the code, then publish it</h3>
+<p>Send this code to the buyer on WhatsApp:</p>
+<p style="font:700 22px/1.3 monospace;word-break:break-all" id="codeOut"></p>
+<p><button class="btn sm" id="copyCode" type="button">Copy code</button></p>
+<p class="small muted">The code only works after you publish it. Tap <b>Copy file text</b>, then open the file page below, tap the pencil (Edit), select all, paste, and tap <b>Commit changes</b>. It works in about a minute.</p>
+<p><button class="btn sm gold" id="copyFile" type="button">Copy file text</button>
+<a class="btn sm ghost" target="_blank" rel="noopener" href="https://github.com/FusiMedix/FusiMedix/edit/main/data/access-codes.json">Open file to edit</a></p>
+<p id="resMsg" class="small"></p></div>
+</main>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/vault.js"></script>
+<script>
+(function () {
+  var KEY = 'fm_owner_links', $ = function (i) { return document.getElementById(i); };
+  function parse(t) { var m = {}; String(t || '').split('\n').forEach(function (l) { var i = l.indexOf(','); if (i > 0) { var id = l.slice(0, i).trim(), u = l.slice(i + 1).trim(); if (id && /^https:\/\//.test(u)) m[id] = u; } }); return m; }
+  $('links').value = localStorage.getItem(KEY) || '';
+  $('saveLinks').onclick = function () { localStorage.setItem(KEY, $('links').value); $('linksMsg').textContent = Object.keys(parse($('links').value)).length + ' links saved.'; draw(); };
+  var cat = [];
+  function draw() {
+    var m = parse(localStorage.getItem(KEY));
+    $('books').innerHTML = cat.map(function (b) {
+      var ok = !!m[b.id];
+      return '<label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" style="width:auto;min-height:0" value="' + FM.esc(b.id) + '"' + (ok ? '' : ' disabled') + '> ' + FM.esc(b.title) + (ok ? '' : ' <span class="small muted">(add link in step 1)</span>') + '</label>';
+    }).join('');
+  }
+  FM.books().then(function (b) { cat = b; draw(); });
+  var fileText = '';
+  $('gen').onclick = function () {
+    var m = parse(localStorage.getItem(KEY)), ids = Array.prototype.map.call(document.querySelectorAll('#books input:checked'), function (x) { return x.value; });
+    if (!ids.length) { alert('Tick at least one book.'); return; }
+    var code = FMVault.randomCode();
+    Promise.all([FMVault.seal(code, ids.map(function (id) { return { id: id, url: m[id] }; })),
+      fetch('data/access-codes.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })]).then(function (r) {
+      var list = r[1].concat([r[0]]);
+      fileText = '[\n' + list.map(function (e) { return JSON.stringify(e); }).join(',\n') + '\n]\n';
+      $('codeOut').textContent = code; $('result').style.display = ''; $('resMsg').textContent = '';
+      $('result').scrollIntoView();
+    });
+  };
+  function copy(t, msg) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { $('resMsg').textContent = msg; }, function () { prompt('Copy this:', t); }); }
+  $('copyCode').onclick = function () { copy($('codeOut').textContent, 'Code copied.'); };
+  $('copyFile').onclick = function () { copy(fileText, 'File text copied. Now open the file, select all, paste, commit.'); };
+})();
+</script>
+</body>
+</html>

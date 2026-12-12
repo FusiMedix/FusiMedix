@@ -248,3 +248,12 @@ netlify.toml                   Netlify settings
 ```
 
 Share a single ebook on WhatsApp or Instagram by copying its page address, e.g. `https://your-site/book.html#eb-0001`.
+
+## Private access codes for buyers
+
+1. Open `owner.html` on your store site (do not share this page link). Paste your book Drive links once.
+2. After a buyer pays, tick their books, tap **Make code**, and send the code on WhatsApp.
+3. Tap **Copy file text**, open `data/access-codes.json` on GitHub, tap Edit, select all, paste, Commit changes.
+4. The buyer opens **My downloads** on the store, enters the code and taps **Unlock my ebook**.
+
+Privacy: links inside `access-codes.json` are encrypted with the code. Anyone who has the code can open the book, so codes are one per buyer; to cancel one, make a new file text without it (ask Claude, or delete its line).
