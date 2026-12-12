@@ -306,7 +306,7 @@
       '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0 12px"><b style="font-size:17px;word-break:break-all">' + esc(s.upi.id) + '</b>' +
       '<button type="button" class="btn sm ghost" data-copy="' + esc(s.upi.id) + '">Copy</button></div>' +
       '<a class="btn gold block" href="' + esc(link) + '">Pay with UPI</a>' +
-      '<p class="small" style="margin:10px 0 0">Pay, then send the screenshot on WhatsApp.</p></div>';
+      '<p class="small" style="margin:10px 0 0">Pay, then send the screenshot on WhatsApp' + (FM.tgOn(s) ? ' or Telegram' : '') + '.</p></div>';
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-copy]');
@@ -328,8 +328,8 @@
       var saved = FM.store.get('fm_customer', {});
       var opts = [];
       if (p.online) opts.push(['online', 'Pay online and download now', 'UPI, cards, net banking or wallets through Razorpay. Your download links appear as soon as payment succeeds.']);
-      if (p.whatsapp) opts.push(['whatsapp', 'Pay on WhatsApp', 'Pay by UPI, send us the screenshot on WhatsApp, and we send your ebook.']);
-      var errs = { name: 'Please enter your full name.', email: 'Enter a valid email. We use it for your receipt and to resend links.', phone: 'Enter a valid 10-digit Indian mobile number.' };
+      if (p.whatsapp) opts.push(['whatsapp', 'Pay on WhatsApp', 'Pay by UPI, send us the screenshot, and we share your ebook to your Gmail. Only your Google account can open it.']);
+      var errs = { name: 'Please enter your full name.', email: 'Enter the Gmail or Google email you use on your phone. We share your ebook to this address.', phone: 'Enter a valid 10-digit Indian mobile number.' };
       var F = function (name, label, type, extra) {
         return '<div class="field"><label for="f_' + name + '">' + label + '</label>' +
           '<input id="f_' + name + '" name="' + name + '" type="' + type + '" value="' + esc(saved[name] || '') + '" ' + (extra || '') + '>' +
@@ -339,7 +339,7 @@
         '<div id="coMsg"></div>' +
         '<div class="panel"><h3>Your details</h3>' +
         F('name', 'Full name', 'text', 'autocomplete="name" required') +
-        '<div class="row2">' + F('email', 'Email', 'email', 'autocomplete="email" required') + F('phone', 'Mobile number (WhatsApp)', 'tel', 'autocomplete="tel" inputmode="tel" required') + '</div>' +
+        '<div class="row2">' + F('email', 'Gmail / Google account email', 'email', 'autocomplete="email" required') + F('phone', 'Mobile number (WhatsApp)', 'tel', 'autocomplete="tel" inputmode="tel" required') + '</div>' +
         '<div class="field"><label for="f_notes">College or course (optional)</label><input id="f_notes" name="notes" type="text" value="' + esc(saved.notes || '') + '"></div></div>' +
         '<div class="panel" style="margin-top:20px"><h3>Payment</h3><div class="pay-opts">' +
         (opts.length ? opts.map(function (o, i) {
@@ -504,7 +504,7 @@
       '<p class="muted">Order number</p><p class="order-id">' + esc(o.id) + '</p></div>' +
       (o.unsaved && !o.demo && o.method !== 'whatsapp' ? '<div class="alert info">We could not save a copy of this order on our server. Please send it to us on WhatsApp below so nothing is missed.</div>' : '') +
       dlHTML +
-      '<p class="center" style="margin:20px 0 28px"><a class="btn wa" target="_blank" rel="noopener" href="' + FM.waLink(s, wa) + '">' + I.wa + (o.method === 'whatsapp' ? ' Send screenshot on WhatsApp' : ' Need help? WhatsApp us') + '</a></p>' +
+      '<p class="center" style="margin:20px 0 28px"><a class="btn wa" target="_blank" rel="noopener" href="' + FM.waLink(s, wa) + '">' + I.wa + (o.method === 'whatsapp' ? ' Send screenshot on WhatsApp' : ' Need help? WhatsApp us') + '</a>' + (FM.tgOn(s) ? '<br><span style="display:inline-block;margin-top:10px">' + FM.tgBtn(s, wa, 'Or message on Telegram') + '</span>' : '') + '</p>' +
       '<div class="panel"><h3>Order summary</h3><div class="sum-items">' +
       o.lines.map(function (l) { return '<div><span>' + esc(l.title) + '</span><span>' + money(l.total) + '</span></div>'; }).join('') +
       '</div>' + sumHTML(o.t, o.lines.length) +
@@ -528,6 +528,7 @@
     var list = document.getElementById('contactList');
     list.innerHTML =
       '<li>' + I.wa + '<div><b>WhatsApp</b><br><a target="_blank" rel="noopener" href="' + FM.waLink(s, 'Hello ' + s.storeName + ', ') + '">' + esc(s.phoneDisplay) + '</a></div></li>' +
+      (FM.tgOn(s) ? '<li>' + I.wa + '<div><b>Telegram</b><br><a target="_blank" rel="noopener" href="https://t.me/' + esc(String(s.telegramUsername).replace(/[^A-Za-z0-9_]/g, '')) + '">@' + esc(String(s.telegramUsername).replace(/[^A-Za-z0-9_]/g, '')) + '</a></div></li>' : '') +
       '<li>' + I.phone + '<div><b>Phone</b><br>' + esc(s.phoneDisplay) + '</div></li>' +
       '<li>' + I.mail + '<div><b>Email</b><br><a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a></div></li>' +
       '<li>' + I.pin + '<div><b>Address</b><br>' + esc(s.address) + '</div></li>' +

@@ -205,6 +205,18 @@
     return 'https://wa.me/' + n + '?text=' + encodeURIComponent(text);
   };
 
+  /* Telegram: only shown once store-settings.json has telegramUsername (no @). Telegram cannot prefill text, so the message is copied first. */
+  FM.tgOn = function (s) { return !!String(s.telegramUsername || '').replace(/[^A-Za-z0-9_]/g, ''); };
+  FM.tgBtn = function (s, text, label, cls) {
+    if (!FM.tgOn(s)) return '';
+    var u = String(s.telegramUsername).replace(/[^A-Za-z0-9_]/g, '');
+    return '<a class="btn ' + (cls || 'ghost') + '" target="_blank" rel="noopener" href="https://t.me/' + u + '" data-tg-copy="' + FM.esc(text || '') + '">' + (label || 'Message on Telegram') + '</a>';
+  };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-tg-copy]');
+    if (a && a.getAttribute('data-tg-copy') && navigator.clipboard) navigator.clipboard.writeText(a.getAttribute('data-tg-copy')).catch(function () {});
+  });
+
   var toastT;
   FM.toast = function (html) {
     var t = document.querySelector('.toast');
