@@ -61,5 +61,9 @@
       "blurb": "NEET PG, INI-CET, FMGE, AIAPGET and nursing entrance preparation."
     }
   ],
-  "currency": "INR"
+  "currency": "INR",
+  "upi": {
+    "id": "rajanakheel06@okhdfcbank",
+    "name": "M. Nakheel Bhat"
+  }
 }

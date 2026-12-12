@@ -296,6 +296,25 @@
     FM.store.set('fm_orders', all.slice(0, 30));
   };
 
+  /* ---- UPI block: ID + Copy + Pay with UPI ---- */
+  function upiBlock(s, amount, note) {
+    if (!s.upi || !s.upi.id) return '';
+    var link = 'upi://pay?pa=' + encodeURIComponent(s.upi.id) + '&pn=' + encodeURIComponent(s.upi.name || s.storeName) +
+      (amount ? '&am=' + encodeURIComponent(Number(amount).toFixed(2)) : '') + '&cu=INR&tn=' + encodeURIComponent(note || s.storeName);
+    return '<div class="upi-box" style="margin-top:16px;padding:16px;border:1.5px solid var(--gold);border-radius:12px;background:var(--gold-pale)">' +
+      '<div class="small muted">UPI ID</div>' +
+      '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0 12px"><b style="font-size:17px;word-break:break-all">' + esc(s.upi.id) + '</b>' +
+      '<button type="button" class="btn sm ghost" data-copy="' + esc(s.upi.id) + '">Copy</button></div>' +
+      '<a class="btn gold block" href="' + esc(link) + '">Pay with UPI</a>' +
+      '<p class="small" style="margin:10px 0 0">Pay, then send the screenshot on WhatsApp.</p></div>';
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-copy]');
+    if (!b) return;
+    var v = b.getAttribute('data-copy');
+    (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(function () { b.textContent = 'Copied'; }, function () { prompt('Copy this UPI ID:', v); });
+  });
+
   function checkout(s) {
     var box = document.getElementById('checkoutBox');
     loadBooks(box).then(function (books) {
@@ -309,7 +328,7 @@
       var saved = FM.store.get('fm_customer', {});
       var opts = [];
       if (p.online) opts.push(['online', 'Pay online and download now', 'UPI, cards, net banking or wallets through Razorpay. Your download links appear as soon as payment succeeds.']);
-      if (p.whatsapp) opts.push(['whatsapp', 'Pay on WhatsApp', 'We save your order, you send it to us on WhatsApp, we share UPI details, and we send your ebooks once payment is received.']);
+      if (p.whatsapp) opts.push(['whatsapp', 'Pay on WhatsApp', 'Pay by UPI, send us the screenshot on WhatsApp, and we send your ebook.']);
       var errs = { name: 'Please enter your full name.', email: 'Enter a valid email. We use it for your receipt and to resend links.', phone: 'Enter a valid 10-digit Indian mobile number.' };
       var F = function (name, label, type, extra) {
         return '<div class="field"><label for="f_' + name + '">' + label + '</label>' +
@@ -326,8 +345,8 @@
         (opts.length ? opts.map(function (o, i) {
           return '<label class="pay"><input type="radio" name="method" value="' + o[0] + '"' + (i === 0 ? ' checked' : '') + '><span><b>' + o[1] + '</b><span>' + o[2] + '</span></span></label>';
         }).join('') : '<p class="alert err">No payment methods are switched on. Please contact us.</p>') +
-        '</div>' +
-        '<div class="field"><label class="check" style="align-items:flex-start"><input type="checkbox" name="agree" style="margin-top:3px"> <span>I understand these are digital ebooks for my personal use, delivered by download, and I agree to the <a href="terms.html">terms</a> and <a href="refunds.html">refund policy</a>.</span></label><div class="err">Please tick to continue.</div></div>' +
+        '</div>' + (p.whatsapp ? upiBlock(s, FM.totals(lines).total, s.storeName + ' ebooks') : '') +
+        '<div class="field" style="margin-top:16px"><label class="check" style="align-items:flex-start"><input type="checkbox" name="agree" style="margin-top:3px"> <span>I understand these are digital ebooks for my personal use, delivered by download, and I agree to the <a href="terms.html">terms</a> and <a href="refunds.html">refund policy</a>.</span></label><div class="err">Please tick to continue.</div></div>' +
         '</div></div><aside class="panel sticky"><h3>Your order</h3><div class="sum-items">' +
         lines.map(function (l) { return '<div><span>' + esc(l.book.title) + '</span><span>' + money(l.total) + '</span></div>'; }).join('') +
         '</div>' + sumHTML(FM.totals(lines), lines.length) +
@@ -464,7 +483,7 @@
     var wa = 'Hello ' + s.storeName + ', my ebook order ' + o.id + ':\n' +
       o.lines.map(function (l) { return '- ' + l.title + (l.edition ? ' (' + l.edition + ')' : ''); }).join('\n') +
       '\nTotal: ' + money(o.t.total) + '\nName: ' + o.c.name + '\nEmail: ' + o.c.email;
-    if (o.method === 'whatsapp') wa += '\nPlease share the UPI payment details.';
+    if (o.method === 'whatsapp') wa += '\nI have paid by UPI. Screenshot attached.';
     var exp = o.expires ? new Date(o.expires) : null;
     var expired = exp && exp < new Date();
     var dl = (o.downloads || []);
@@ -478,14 +497,14 @@
         }).join('') : '<p class="alert info">Your payment was received. Your download links are being prepared: we will send them to ' + esc(o.c.email) + ' and on WhatsApp shortly.</p>') +
         (exp && !expired ? '<p class="small muted" style="margin-top:14px">Links work until ' + esc(exp.toLocaleString('en-IN')) + '. Download now and save the files to your device.</p>' : '') +
         '</div>'
-      : '<div class="alert ok"><b>One more step:</b> tap the button below to send this order to us on WhatsApp. We will share UPI payment details and send your ebooks to ' + esc(o.c.email) + ' and on WhatsApp once payment is received.</div>';
+      : '<div class="panel"><h3>Pay ' + money(o.t.total) + '</h3>' + upiBlock(s, o.t.total, o.id) + '</div>';
     main.innerHTML = '<div class="wrap confirm">' +
       '<div class="center"><div class="seal">' + I.check + '</div>' +
       '<h1>' + (fresh ? 'Thank you, ' + esc(o.c.name.split(' ')[0]) : 'My downloads') + '</h1>' +
       '<p class="muted">Order number</p><p class="order-id">' + esc(o.id) + '</p></div>' +
-      (o.unsaved && !o.demo ? '<div class="alert info">We could not save a copy of this order on our server. Please send it to us on WhatsApp below so nothing is missed.</div>' : '') +
+      (o.unsaved && !o.demo && o.method !== 'whatsapp' ? '<div class="alert info">We could not save a copy of this order on our server. Please send it to us on WhatsApp below so nothing is missed.</div>' : '') +
       dlHTML +
-      '<p class="center" style="margin:20px 0 28px"><a class="btn wa" target="_blank" rel="noopener" href="' + FM.waLink(s, wa) + '">' + I.wa + (o.method === 'whatsapp' ? ' Send order on WhatsApp' : ' Need help? WhatsApp us') + '</a></p>' +
+      '<p class="center" style="margin:20px 0 28px"><a class="btn wa" target="_blank" rel="noopener" href="' + FM.waLink(s, wa) + '">' + I.wa + (o.method === 'whatsapp' ? ' Send screenshot on WhatsApp' : ' Need help? WhatsApp us') + '</a></p>' +
       '<div class="panel"><h3>Order summary</h3><div class="sum-items">' +
       o.lines.map(function (l) { return '<div><span>' + esc(l.title) + '</span><span>' + money(l.total) + '</span></div>'; }).join('') +
       '</div>' + sumHTML(o.t, o.lines.length) +
