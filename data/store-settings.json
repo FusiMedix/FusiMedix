@@ -31,6 +31,12 @@
       "blurb": "Samhitas, Dravyaguna, Rasashastra and the full BAMS syllabus."
     },
     {
+      "slug": "bds",
+      "name": "BDS & Dental",
+      "page": "bds.html",
+      "blurb": "Oral medicine, oral surgery, endodontics, prosthodontics and periodontics."
+    },
+    {
       "slug": "anatomy-physiology",
       "name": "Anatomy & Physiology",
       "page": "anatomy-physiology.html",
@@ -52,7 +58,7 @@
       "slug": "nursing-allied",
       "name": "Nursing & Allied Sciences",
       "page": "nursing-allied.html",
-      "blurb": "GNM, B.Sc Nursing, BDS, physiotherapy and paramedical titles."
+      "blurb": "GNM, B.Sc Nursing, physiotherapy and paramedical titles."
     },
     {
       "slug": "competitive-exams",
