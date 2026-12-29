@@ -530,9 +530,9 @@
       (FM.tgOn(s) ? '<li>' + I.wa + '<div><b>Telegram</b><br><a target="_blank" rel="noopener" href="https://t.me/' + esc(String(s.telegramUsername).replace(/[^A-Za-z0-9_]/g, '')) + '">@' + esc(String(s.telegramUsername).replace(/[^A-Za-z0-9_]/g, '')) + '</a></div></li>' : '') +
       '<li>' + I.phone + '<div><b>Phone</b><br>' + esc(s.phoneDisplay) + '</div></li>' +
       '<li>' + I.mail + '<div><b>Email</b><br><a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a></div></li>' +
-      '<li>' + I.pin + '<div><b>Address</b><br>' + esc(s.address) + '</div></li>' +
+      (s.address ? '<li>' + I.pin + '<div><b>Address</b><br>' + esc(s.address) + '</div></li>' : '') +
       '<li>' + I.clock + '<div><b>Hours</b><br>' + esc(s.businessHours) + '</div></li>' +
-      '<li>' + I.shield + '<div><b>Grievance officer</b><br>' + esc(s.grievanceOfficer) + ', ' + esc(s.email) + '</div></li>';
+      '<li>' + I.shield + '<div><b>' + (s.grievanceOfficer ? 'Grievance officer' : 'Complaints') + '</b><br>' + (s.grievanceOfficer ? esc(s.grievanceOfficer) + ', ' : '') + esc(s.email) + '</div></li>';
     var form = document.getElementById('contactForm'), out = document.getElementById('contactMsg');
     form.addEventListener('submit', function (e) {
       e.preventDefault();
