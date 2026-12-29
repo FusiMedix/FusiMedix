@@ -170,7 +170,6 @@
           .filter(function (r) { return r[1]; })
           .map(function (r) { return '<tr><th>' + r[0] + '</th><td>' + esc(r[1]) + '</td></tr>'; }).join('') +
           (catLinks ? '<tr><th>Category</th><td>' + catLinks + '</td></tr>' : '');
-        var days = (s.downloads && s.downloads.linkValidDays) || 7;
         var related = books.filter(function (x) { return x.id !== b.id && x.categories.some(function (c) { return b.categories.indexOf(c) > -1; }); }).slice(0, 4);
         var c0 = (s.categories || []).filter(function (x) { return x.slug === b.categories[0]; })[0];
         var inCart = FM.cart.has(b.id);
@@ -179,7 +178,7 @@
           (c0 ? ' / <a href="' + esc(c0.page) + '">' + esc(c0.name) + '</a>' : '') + '</div>' +
           '<div class="product"><div class="gallery">' + FM.cover(b, s) + '</div><div>' +
           (b.sample ? '<p class="alert info">This is a sample listing. Replace it with a real ebook in your catalogue sheet.</p>' : '') +
-          '<span class="tag">' + esc(b.format) + ' ebook · instant download</span>' +
+          '<span class="tag">' + esc(b.format) + ' ebook · shared to your Gmail</span>' +
           '<h1 style="margin-top:12px">' + esc(b.title) + '</h1><div class="by">by ' + esc(b.author || 'Unknown author') + '</div>' +
           '<div class="buy"><span class="price">' + money(b.price) + '</span>' +
           (b.mrp > b.price ? '<span class="mrp">' + money(b.mrp) + '</span><span class="tag">Save ' + money(b.mrp - b.price) + '</span>' : '') + '</div>' +
@@ -191,8 +190,8 @@
           '<a class="btn wa sm" target="_blank" rel="noopener" href="' + FM.waLink(s, 'Hello ' + s.storeName + ', I have a question about the ebook: ' + b.title + (b.edition ? ' (' + b.edition + ')' : '') + ' by ' + b.author + '.') + '">' + I.wa + ' Ask on WhatsApp</a>' +
           (b.description ? '<h3 style="margin-top:28px">About this ebook</h3><p>' + esc(b.description).replace(/\n/g, '<br>') + '</p>' : '') +
           '<table class="specs">' + specs + '</table>' +
-          '<ul class="notes"><li>Download straight after payment. Your link works for ' + days + ' days, so save the file to your device.</li>' +
-          '<li>Read on phone, tablet or computer with any ' + esc(b.format) + ' reader.</li>' +
+          '<ul class="notes"><li>Pay by UPI and send us the screenshot on WhatsApp. Once we confirm it, we share the ebook with your Gmail.</li>' +
+          '<li>Read it in Google Drive on your phone, tablet or computer. It opens only for your Google account, and downloading and printing are switched off.</li>' +
           '<li>For your personal use only. See our <a href="refunds.html">refund policy</a> and <a href="terms.html">terms</a>.</li></ul>' +
           '</div></div>' +
           (related.length ? '<section class="band" style="padding-top:0"><div class="sec-head"><h2>You may also need</h2></div><div class="grid">' + related.map(function (x) { return FM.card(x, s); }).join('') + '</div></section>' : '') +
@@ -218,7 +217,7 @@
   }
   function sumHTML(t, n) {
     return '<table class="sum"><tr><td>' + (n === 1 ? '1 ebook' : n + ' ebooks') + '</td><td>' + money(t.subtotal) + '</td></tr>' +
-      '<tr><td>Delivery</td><td>Instant download</td></tr>' +
+      '<tr><td>Delivery</td><td>Shared to your Gmail</td></tr>' +
       '<tr class="total"><td>Total</td><td>' + money(t.total) + '</td></tr></table>';
   }
   function orderText(lines, t) {
@@ -241,7 +240,7 @@
           '<p style="margin-top:20px"><a href="shop.html">← Continue browsing</a></p></div>' +
           '<aside class="panel sticky"><h3>Order summary</h3>' + sumHTML(t, lines.length) +
           '<a class="btn block" style="margin-top:16px" href="checkout.html"' + (blocked ? ' aria-disabled="true" onclick="return false" ' : '') + '>Proceed to checkout</a>' +
-          '<p class="small muted" style="margin-top:14px">You can download your ebooks right after payment.</p></aside></div>';
+          '<p class="small muted" style="margin-top:14px">Pay by UPI at checkout. We share your ebooks with your Gmail once we confirm payment.</p></aside></div>';
       }
       box.addEventListener('click', function (e) {
         var rm = e.target.closest('[data-rm]');
@@ -346,12 +345,12 @@
           return '<label class="pay"><input type="radio" name="method" value="' + o[0] + '"' + (i === 0 ? ' checked' : '') + '><span><b>' + o[1] + '</b><span>' + o[2] + '</span></span></label>';
         }).join('') : '<p class="alert err">No payment methods are switched on. Please contact us.</p>') +
         '</div>' + (p.whatsapp ? upiBlock(s, FM.totals(lines).total, s.storeName + ' ebooks') : '') +
-        '<div class="field" style="margin-top:16px"><label class="check" style="align-items:flex-start"><input type="checkbox" name="agree" style="margin-top:3px"> <span>I understand these are digital ebooks for my personal use, delivered by download, and I agree to the <a href="terms.html">terms</a> and <a href="refunds.html">refund policy</a>.</span></label><div class="err">Please tick to continue.</div></div>' +
+        '<div class="field" style="margin-top:16px"><label class="check" style="align-items:flex-start"><input type="checkbox" name="agree" style="margin-top:3px"> <span>I understand these are digital ebooks for my personal use, shared with my Google account, and I agree to the <a href="terms.html">terms</a> and <a href="refunds.html">refund policy</a>.</span></label><div class="err">Please tick to continue.</div></div>' +
         '</div></div><aside class="panel sticky"><h3>Your order</h3><div class="sum-items">' +
         lines.map(function (l) { return '<div><span>' + esc(l.book.title) + '</span><span>' + money(l.total) + '</span></div>'; }).join('') +
         '</div>' + sumHTML(FM.totals(lines), lines.length) +
         '<button class="btn block" type="submit" id="placeBtn" style="margin-top:16px">Place order</button>' +
-        '<p class="small muted" style="margin-top:12px">' + I.shield.replace('<svg', '<svg style="width:16px;height:16px;vertical-align:-3px;color:var(--gold)"') + ' Payments are processed by Razorpay. We never see or store your card or UPI details.</p>' +
+        '<p class="small muted" style="margin-top:12px">' + I.shield.replace('<svg', '<svg style="width:16px;height:16px;vertical-align:-3px;color:var(--gold)"') + ' You pay in your own UPI app. We never see your UPI PIN or bank login.</p>' +
         '</aside></form>';
 
       var form = document.getElementById('coForm'), btn = document.getElementById('placeBtn'), msg = document.getElementById('coMsg');
@@ -472,9 +471,9 @@
     var orders = FM.store.get('fm_orders', []);
     var focus = decodeURIComponent(location.hash.slice(1));
     if (!orders.length) {
-      main.innerHTML = head('My downloads') + '<div class="wrap confirm center"><p>There are no ebook orders saved on this device.</p>' +
-        '<p class="muted">Bought on another phone or browser, or lost your link? Message us with your order number and email and we will resend your ebooks.</p>' +
-        '<p><a class="btn wa" target="_blank" rel="noopener" href="' + FM.waLink(s, 'Hello ' + s.storeName + ', please resend my ebook download links. Order number: ') + '">' + I.wa + ' Ask on WhatsApp</a> <a class="btn ghost" href="shop.html">Browse ebooks</a></p></div>';
+      main.innerHTML = head('My orders') + '<div class="wrap confirm center"><p>There are no ebook orders saved on this device.</p>' +
+        '<p class="muted">Bought on another phone or browser, or cannot open your ebook? Message us with your order number and email and we will share it again.</p>' +
+        '<p><a class="btn wa" target="_blank" rel="noopener" href="' + FM.waLink(s, 'Hello ' + s.storeName + ', please share my ebook again. Order number: ') + '">' + I.wa + ' Ask on WhatsApp</a> <a class="btn ghost" href="shop.html">Browse ebooks</a></p></div>';
       return;
     }
     var o = orders.filter(function (x) { return x.id === focus; })[0];
@@ -500,7 +499,7 @@
       : '<div class="panel"><h3>Pay ' + money(o.t.total) + '</h3>' + upiBlock(s, o.t.total, o.id) + '</div>';
     main.innerHTML = '<div class="wrap confirm">' +
       '<div class="center"><div class="seal">' + I.check + '</div>' +
-      '<h1>' + (fresh ? 'Thank you, ' + esc(o.c.name.split(' ')[0]) : 'My downloads') + '</h1>' +
+      '<h1>' + (fresh ? 'Thank you, ' + esc(o.c.name.split(' ')[0]) : 'My orders') + '</h1>' +
       '<p class="muted">Order number</p><p class="order-id">' + esc(o.id) + '</p></div>' +
       (o.unsaved && !o.demo && o.method !== 'whatsapp' ? '<div class="alert info">We could not save a copy of this order on our server. Please send it to us on WhatsApp below so nothing is missed.</div>' : '') +
       dlHTML +

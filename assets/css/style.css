@@ -252,7 +252,8 @@ label{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
 .sum tr.total td{border-top:1px solid var(--line);padding-top:14px;font-weight:800;font-size:19px}
 .sum-items{font-size:14px;margin-bottom:12px;max-height:280px;overflow:auto}
 .sum-items div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line)}
-.sum-items span:last-child{white-space:nowrap}
+.sum-items span:last-child{white-space:nowrap;flex:none}
+.sum-items span:first-child{min-width:0}
 .pay-opts{display:grid;gap:10px;margin:8px 0 20px}
 .pay{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;font-weight:500;margin:0}
 .pay input{width:20px;height:20px;min-height:0;margin-top:2px;accent-color:var(--emerald-700);flex:none}
