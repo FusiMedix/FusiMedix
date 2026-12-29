@@ -261,7 +261,7 @@
         '<div class="dd"><button class="navlink" aria-haspopup="true">Categories</button><div class="dd-menu">' +
         cats.map(function (c) { return '<a href="' + FM.esc(c.page) + '"' + (cat === c.slug ? ' class="active"' : '') + '>' + FM.esc(c.name) + '</a>'; }).join('') +
         '</div></div>' +
-        '<a href="downloads.html"' + act('confirmed') + '>My downloads</a>' +
+        '<a href="downloads.html"' + act('confirmed') + '>My orders</a>' +
         '<a href="about.html"' + act('about') + '>About</a>' +
         '<a href="contact.html"' + act('contact') + '>Contact</a>' +
         '</nav>' +
@@ -292,13 +292,13 @@
       ftr.outerHTML =
         '<footer class="site-footer"><div class="wrap"><div class="ftr">' +
         '<div>' + brand + '<p style="margin-top:16px">' + FM.esc(s.tagline) + '</p>' +
-        '<p class="small">Medical ebooks for MBBS, BAMS, BDS, nursing and allied health students and practitioners. Pay securely, download instantly.</p></div>' +
+        '<p class="small">Medical ebooks for MBBS, BAMS, BDS, nursing and allied health students and practitioners. Order on WhatsApp and pay by UPI.</p></div>' +
         '<div><h4>Shop</h4><a href="shop.html">All ebooks</a>' + cats.map(function (c) { return '<a href="' + FM.esc(c.page) + '">' + FM.esc(c.name) + '</a>'; }).join('') + '</div>' +
-        '<div><h4>Help</h4><a href="downloads.html">My downloads</a><a href="delivery.html">Ebook delivery</a><a href="refunds.html">Refund policy</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="contact.html">Contact us</a></div>' +
+        '<div><h4>Help</h4><a href="downloads.html">My orders</a><a href="delivery.html">Ebook delivery</a><a href="refunds.html">Refund policy</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="contact.html">Contact us</a></div>' +
         '<div><h4>Talk to us</h4><a href="' + FM.waLink(s, 'Hello ' + s.storeName + ', I have a question about a book.') + '" target="_blank" rel="noopener">WhatsApp ' + FM.esc(s.phoneDisplay) + '</a>' +
         '<a href="mailto:' + FM.esc(s.email) + '">' + FM.esc(s.email) + '</a><span class="small" style="display:block;padding:4px 0">' + FM.esc(s.businessHours) + '</span></div>' +
         '</div><div class="ftr-bottom"><span>© ' + year + ' ' + FM.esc(s.storeName) + ', a ' + FM.esc(s.parentBrand) + ' company. All rights reserved.</span>' +
-        '<span>Secure payments by Razorpay · Instant download</span></div></div></footer>' +
+        '<span>Pay by UPI · Shared to your Gmail</span></div></div></footer>' +
         '<a class="wa-float" href="' + FM.waLink(s, 'Hello ' + s.storeName + ', I would like help finding a book.') + '" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">' + I.wa + '</a>';
     }
     document.querySelectorAll('[data-s]').forEach(function (el) {
