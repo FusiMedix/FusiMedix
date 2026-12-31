@@ -259,3 +259,7 @@ Every PDF in Drive must be **Restricted** (not "Anyone with the link"). After a 
 ## The FusiMedix app
 
 The store is also an app that buyers add to their phone from the website. There is no app store and no fee. Share `app.html` as the "get the app" link. Prices, books and settings are the same as the website: edit them once and both change.
+
+### Play Store version
+
+`android/` holds the Android app that opens this store (package `com.fusimedix.app`). Because it shows the live store, book and price changes need no new upload. The upload key is private and is never kept in this repository. To build: set `ANDROID_HOME`, point `FUSIMEDIX_KEYS` at the private `keystore.properties`, raise `versionCode` in `android/app/build.gradle`, then run `gradle bundleRelease` inside `android/`.

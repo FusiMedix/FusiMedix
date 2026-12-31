@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">FusiMedix</string>
+    <string name="launch_url" translatable="false">https://fusimedix.github.io/FusiMedix/index.html?play=1</string>
+    <string name="asset_statements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://fusimedix.github.io\"}}]</string>
+    <color name="emerald">#06392B</color>
+    <color name="icon_bg">#0A4A38</color>
+    <color name="white">#FFFFFF</color>
+</resources>

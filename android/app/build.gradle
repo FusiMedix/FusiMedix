@@ -1,0 +1,31 @@
+plugins { id 'com.android.application' }
+
+// The upload key is never stored in this repository. keystore.properties points to it.
+def keys = new Properties()
+def keysFile = new File(System.getenv('FUSIMEDIX_KEYS') ?: "${rootDir}/keystore.properties")
+if (keysFile.exists()) keysFile.withInputStream { keys.load(it) }
+
+android {
+    namespace 'com.fusimedix.app'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.fusimedix.app'
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+    }
+    signingConfigs {
+        release {
+            if (keysFile.exists()) {
+                storeFile new File(keysFile.parentFile, keys['storeFile'])
+                storePassword keys['storePassword']
+                keyAlias keys['keyAlias']
+                keyPassword keys['keyPassword']
+            }
+        }
+    }
+    buildTypes { release { signingConfig signingConfigs.release; minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt') } }
+    lint { abortOnError true }
+}
+dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.8.0' }

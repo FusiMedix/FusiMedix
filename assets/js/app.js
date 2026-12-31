@@ -10,6 +10,9 @@
   var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   var installed = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   var deferred = null;
+  /* Opened from the Play Store app: ebooks are read outside it, in Google Drive, so it does not link to them */
+  if (FM.qs('play')) { try { sessionStorage.setItem('fm_play', '1'); } catch (e) {} }
+  try { if (sessionStorage.getItem('fm_play')) root.classList.add('from-play'); } catch (e) {}
 
   if ('serviceWorker' in navigator && window.isSecureContext) {
     navigator.serviceWorker.register('sw.js').catch(function () {});

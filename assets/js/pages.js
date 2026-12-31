@@ -520,7 +520,7 @@
   }
   function driveBlock(email) {
     return '<div class="panel" style="margin-top:20px"><h3>Read your ebooks</h3><p>After we confirm your payment, your ebooks appear in Google Drive under <b>Shared with me</b>. Sign in with ' + esc(email) + '.</p>' +
-      '<a class="btn ghost" target="_blank" rel="noopener" href="https://drive.google.com/drive/shared-with-me">Open Google Drive</a></div>';
+      '<a class="btn ghost drive-link" target="_blank" rel="noopener" href="https://drive.google.com/drive/shared-with-me">Open Google Drive</a></div>';
   }
   function head(title) {
     return '<section class="page-head"><div class="wrap"><h1>' + esc(title) + '</h1></div></section>';

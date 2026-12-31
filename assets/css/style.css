@@ -335,3 +335,4 @@ label{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
 .install-card~.toast{bottom:96px}
 body:has(.install-card) .wa-float{bottom:104px}
 .offline-bar{background:var(--gold-pale);color:#4d3b0f;font-size:14px;text-align:center;padding:8px 16px}
+.from-play .drive-link{display:none}
