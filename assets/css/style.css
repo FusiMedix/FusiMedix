@@ -102,7 +102,7 @@ label{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
 .hdr-search.open{display:block}
 .hdr-search form{display:flex;gap:8px}
 @media(max-width:920px){
-  .nav{display:none;position:fixed;inset:72px 0 0 0;background:#fff;flex-direction:column;align-items:stretch;padding:16px max(4vw,16px);overflow:auto;gap:0}
+  .nav{display:none;position:fixed;inset:72px 0 auto 0;height:calc(100vh - 72px);height:calc(100dvh - 72px);background:#fff;flex-direction:column;align-items:stretch;padding:16px max(4vw,16px);overflow:auto;gap:0}
   .nav.open{display:flex}
   .nav a,.nav button.navlink{padding:14px 8px;border-bottom:1px solid var(--line);border-radius:0;text-align:left}
   .dd-menu{position:static;display:block;border:0;box-shadow:none;padding:0 0 0 12px}
@@ -314,3 +314,24 @@ label{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .btn svg{width:20px;height:20px;flex:none}
 .site-footer a.brand{display:flex}
+
+/* Installed app: bottom tabs, install card, offline notice */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:60px;color:var(--ink-soft);text-decoration:none;font-size:13px;font-weight:600}
+.tabbar svg{width:24px;height:24px}
+.tabbar a.on{color:var(--emerald-700);box-shadow:inset 0 3px 0 var(--gold)}
+.tabbar .badge{top:6px;right:calc(50% - 24px)}
+.toast{width:max-content}
+.in-app .nav{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.in-app body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+.in-app .wa-float{bottom:calc(76px + env(safe-area-inset-bottom))}
+.in-app .toast{bottom:calc(80px + env(safe-area-inset-bottom))}
+.install-card{position:fixed;left:12px;right:12px;bottom:12px;z-index:65;max-width:480px;margin:0 auto;display:flex;align-items:center;gap:10px;background:var(--emerald-900);color:#fff;border-radius:16px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.install-card>svg{width:40px;height:40px;flex:none}
+.install-card p{margin:0;flex:1;font-size:13px;line-height:1.35;color:#c6dad1}
+.install-card b{display:block;font-size:15px;color:#fff}
+.install-card .btn,.install-card .icon-btn{flex:none}
+.install-card .icon-btn{color:#fff}
+.install-card~.toast{bottom:96px}
+body:has(.install-card) .wa-float{bottom:104px}
+.offline-bar{background:var(--gold-pale);color:#4d3b0f;font-size:14px;text-align:center;padding:8px 16px}

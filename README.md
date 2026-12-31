@@ -234,6 +234,9 @@ mbbs.html … competitive-exams.html   7 category pages
 book.html                      Single ebook page (book.html#ebook-id)
 cart.html, checkout.html
 downloads.html                 Order confirmation and My downloads
+app.html                       Get the app: install steps (share this link)
+manifest.webmanifest, sw.js    App name, icon and offline copy
+assets/js/app.js               Install button and bottom tabs in the app
 about.html, contact.html, delivery.html, refunds.html, privacy.html, terms.html, 404.html
 assets/css/style.css           Design
 assets/js/core.js              Catalogue, cart, header and footer
@@ -252,3 +255,7 @@ Share a single ebook on WhatsApp or Instagram by copying its page address, e.g. 
 ## Delivering ebooks privately (Google Drive)
 
 Every PDF in Drive must be **Restricted** (not "Anyone with the link"). After a buyer pays, share that one PDF to the buyer's Gmail as **Viewer** with download, print and copy turned off. Steps are in the owner guide chat. Never put Drive links on this site.
+
+## The FusiMedix app
+
+The store is also an app that buyers add to their phone from the website. There is no app store and no fee. Share `app.html` as the "get the app" link. Prices, books and settings are the same as the website: edit them once and both change.

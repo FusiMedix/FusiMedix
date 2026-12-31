@@ -496,7 +496,7 @@
         }).join('') : '<p class="alert info">Your payment was received. Your download links are being prepared: we will send them to ' + esc(o.c.email) + ' and on WhatsApp shortly.</p>') +
         (exp && !expired ? '<p class="small muted" style="margin-top:14px">Links work until ' + esc(exp.toLocaleString('en-IN')) + '. Download now and save the files to your device.</p>' : '') +
         '</div>'
-      : '<div class="panel"><h3>Pay ' + money(o.t.total) + '</h3>' + upiBlock(s, o.t.total, o.id) + '</div>';
+      : '<div class="panel"><h3>Pay ' + money(o.t.total) + '</h3>' + upiBlock(s, o.t.total, o.id) + '</div>' + driveBlock(o.c.email);
     main.innerHTML = '<div class="wrap confirm">' +
       '<div class="center"><div class="seal">' + I.check + '</div>' +
       '<h1>' + (fresh ? 'Thank you, ' + esc(o.c.name.split(' ')[0]) : 'My orders') + '</h1>' +
@@ -517,6 +517,10 @@
         }).join('') + '</div>' : '') +
       '<p class="center" style="margin-top:28px"><a class="btn ghost" href="shop.html">Continue browsing</a></p></div>';
     if (!window.__fmHash) { window.__fmHash = 1; window.addEventListener('hashchange', function () { confirmed(s); window.scrollTo(0, 0); }); }
+  }
+  function driveBlock(email) {
+    return '<div class="panel" style="margin-top:20px"><h3>Read your ebooks</h3><p>After we confirm your payment, your ebooks appear in Google Drive under <b>Shared with me</b>. Sign in with ' + esc(email) + '.</p>' +
+      '<a class="btn ghost" target="_blank" rel="noopener" href="https://drive.google.com/drive/shared-with-me">Open Google Drive</a></div>';
   }
   function head(title) {
     return '<section class="page-head"><div class="wrap"><h1>' + esc(title) + '</h1></div></section>';

@@ -1,0 +1,23 @@
+{
+  "id": "./",
+  "name": "FusiMedix: Medical Ebooks",
+  "short_name": "FusiMedix",
+  "description": "Medical ebooks for MBBS, BAMS, BDS and nursing students, by FusiMedix, a MedFusion company.",
+  "lang": "en-IN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#06392b",
+  "theme_color": "#06392b",
+  "categories": ["books", "education", "medical"],
+  "icons": [
+    { "src": "assets/img/app/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/img/app/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/img/app/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "All ebooks", "url": "./shop.html" },
+    { "name": "My orders", "url": "./downloads.html" }
+  ]
+}
